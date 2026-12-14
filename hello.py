@@ -1,3 +1,2 @@
-name = "sam"
-age = 12
-print("hello, ", name, "\n age: ", age)
+age = int(input("age: "))
+print(age + 1)
