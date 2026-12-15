@@ -8,4 +8,4 @@ try:
     else:
         print(f"{name} will be {age + 1} next year.")
 except ValueError:
-    print("That's not a number.")
+    print("Please enter a valid whole number.")
