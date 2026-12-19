@@ -7,3 +7,4 @@ def is_valid_age(age):
 
 def next_year(age):
     return age + 1
+
