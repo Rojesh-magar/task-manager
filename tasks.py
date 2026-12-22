@@ -1,6 +1,9 @@
+import json
+
 def add_task(tasks, title):
     x = {"title": title, "done": False}
     tasks.append(x)
+    
 
 def show_tasks(tasks):
     if(len(tasks) == 0):
@@ -25,25 +28,13 @@ def delete_task(tasks, number):
      return True
 
 
-tasks = [{"title" :"Do the dishes", "done": False}, 
-            {"title" :"Take out the trash", "done": False}, 
-                {"title" :"Do homework", "done": False}]
+def save_tasks(tasks, filename):
+    with open(filename, "w") as f:
+        json.dump(tasks, f)
 
-
-show_tasks(tasks)
-add_task(tasks, "Buy milk")
-show_tasks([])
-
-mark_done(tasks, 1)
-show_tasks(tasks)
-mark_done(tasks, 4)
-mark_done(tasks, 0)
-mark_done(tasks, 99)
-show_tasks(tasks)
-delete_task(tasks, 1)
-show_tasks(tasks)
-delete_task([], 1)
-
-print(mark_done(tasks, 1))
-print(mark_done(tasks, 99))
-delete_task([], 1)
+def load_tasks(filename):
+    try:
+        with open(filename, "r") as f:
+            return json.load(f)
+    except FileNotFoundError:
+            return []
