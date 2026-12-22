@@ -1,9 +1,13 @@
 import json
 
 def add_task(tasks, title):
-    x = {"title": title, "done": False}
-    tasks.append(x)
-    
+    if(title.strip() == ""):
+         return False
+    else:
+        x = {"title": title, "done": False}
+        tasks.append(x)
+        return True
+
 
 def show_tasks(tasks):
     if(len(tasks) == 0):

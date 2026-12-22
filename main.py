@@ -13,8 +13,11 @@ while True:
         x = int(input("Choose: "))
         if x == 1:
             title = input("Enter task: ")
-            add_task(tasks, title)
-            save_tasks(tasks, "lists.json")
+            if(add_task(tasks, title)):
+                save_tasks(tasks, "lists.json")
+                print("Task added successfully")
+            else:
+                print("Please enter a valid task")            
         elif x == 2:
             show_tasks(tasks)
         elif x == 3:
